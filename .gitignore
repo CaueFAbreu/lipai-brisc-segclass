@@ -1,0 +1,14 @@
+# Ambiente
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Dados e artefatos pesados (não versionar)
+data/
+checkpoints/
+*.pt
+*.pth
+*.zip
+mascaras_previstas/
+recortes/
+entrega_semana1/
