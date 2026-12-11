@@ -1,0 +1,13 @@
+# I. Introdução
+
+Os tumores primários do sistema nervoso central têm incidência de 24,83 casos por 100.000 habitantes nos Estados Unidos. Os gliomas representam 26,3% desses tumores, e o glioblastoma, sozinho, responde por 50,9% dos tumores malignos, cuja sobrevida relativa em cinco anos é de 35,7% [CBTRUS]. A ressonância magnética é o principal exame para detectar e caracterizar essas lesões. Distinguir glioma, meningioma e tumor de pituitária, e separá-los de exames sem tumor, orienta tratamentos e prognósticos muito diferentes. Um glioma não detectado ou confundido com uma lesão benigna é o erro mais custoso.
+
+Redes convolucionais treinadas na imagem inteira alcançam alta acurácia nessa tarefa, mas podem se apoiar em informações fora da lesão, como o crânio, o fundo e artefatos de aquisição. Uma alternativa é usar uma rede de segmentação para localizar o tumor e classificar apenas a região de interesse. Em princípio, isso focaria o classificador na lesão. Por outro lado, o recorte remove o contexto anatômico: a localização do tumor e o tecido ao redor também carregam informação diagnóstica. Em RM de tumor cerebral, ampliar a região tumoral para incluir o tecido peritumoral melhorou a classificação [Cheng]. Não é óbvio, portanto, se o recorte ajuda ou atrapalha.
+
+A BRISC 2025 [BRISC] reúne 6.000 imagens com rótulo de classe e máscara de segmentação, o que permite testar as duas abordagens na mesma base e no mesmo teste. Os trabalhos recentes nessa base tratam a classificação ou a segmentação isoladamente. Nguyen-Le et al. [NanoNet] propõem uma rede de 8 mil parâmetros com F1-macro de 92,97%. Noriega Cedeño [Noriega] avalia o aumento de dados com imagens sintéticas e testes pareados, e encontra ganho de 1,02 ponto percentual de acurácia em apenas um dos modelos. Não encontramos trabalho que compare, no mesmo teste, a classificação com a imagem inteira e a classificação guiada pela segmentação.
+
+Este trabalho investiga se regiões de interesse obtidas por segmentação melhoram a classificação em relação à imagem completa. A hipótese H1 é que a classificação guiada obtém F1-macro superior à da imagem inteira no mesmo conjunto de teste; H0 é que não obtém. A F1-macro é a métrica principal porque dá o mesmo peso a cada classe. As contribuições são:
+
+- uma comparação controlada, com a mesma rede, os mesmos hiperparâmetros e o mesmo teste, três sementes e testes pareados (McNemar e bootstrap);
+- um controle com máscaras reais, que separa o efeito do recorte do efeito dos erros de segmentação;
+- uma análise de erros que relaciona o Dice e o tamanho da caixa às mudanças de decisão em cada classe.

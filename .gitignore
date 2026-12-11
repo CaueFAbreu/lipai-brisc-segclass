@@ -15,3 +15,10 @@ entrega_semana1/
 entrega_semana2/
 entrega_semana3/
 CLAUDE.md
+
+# Gerado por scripts/montar_artigo.py (o modelo artigo/modelo_ieee_a4.docx é versionado)
+artigo/montagem_teste.docx
+
+# Gerados para conferência/reescrita (refazer com os scripts)
+artigo/fig2_candidatos.png
+artigo/rascunho/*.docx
