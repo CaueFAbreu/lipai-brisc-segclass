@@ -27,15 +27,10 @@ scripts/
   gerar_splits.py             gera o splits.csv (já versionado; não precisa rodar de novo)
   recorte.py                  regra da caixa do recorte (+15% de margem)
   comparacao.py               McNemar exato, bootstrap pareado do ΔF1, planilha P4
-  tabelas_artigo.py           Tabelas 1–3 do artigo a partir das planilhas
-  figura1.py, figura2.py      figuras do artigo
-  rascunho_docx.py            rascunhos do artigo (markdown) para .docx
-  montar_artigo.py            artigo no modelo IEEE (Word) a partir dos rascunhos e tabelas
-  slides.py                   apresentação final (8 slides) a partir das planilhas
 tests/                        testes (pytest)
 resultados/etapa{1,2,3}/      planilhas P1–P4, predições, matrizes de confusão, painéis, curvas
-artigo/                       tabelas, figuras, referências e rascunhos do artigo
-apresentacao/                 apresentacao.pptx e os gráficos dos slides
+artigo/artigo_final.pdf       artigo (IEEE Conference, 4 páginas)
+apresentacao/apresentacao_final.pptx   apresentação (8 slides)
 ```
 
 Não versionados (`.gitignore`): `data/`, `checkpoints/`, `mascaras_previstas/`, `recortes/` e as
@@ -69,11 +64,8 @@ O kernel usa cerca de 9 GB de RAM durante o treino.
    `mascaras_previstas/etapa2/s<semente>/`.
 4. `etapa3_guiada.ipynb`: depende dos checkpoints da Etapa 2 e das predições da Etapa 1. 3 sementes,
    cerca de 12 min cada.
-5. Artigo: `python -m scripts.tabelas_artigo`, `python -m scripts.figura1`,
-   `python -m scripts.figura2`, `python -m scripts.rascunho_docx` e `python -m scripts.montar_artigo`
-   (usa `artigo/modelo_ieee_a4.docx`, o modelo IEEE Conference A4 salvo pelo Word no formato padrão;
-   o PDF é exportado pelo Word).
-6. Apresentação: `python -m scripts.slides` (depois do passo 5, pois usa as figuras do artigo).
+
+As tabelas e figuras do artigo usam os números das planilhas P1–P4.
 
 Para testar o código sem o treino completo, defina `ETAPA1_RAPIDO=1` (o mesmo vale para
 `ETAPA2_RAPIDO` e `ETAPA3_RAPIDO`) antes de abrir o notebook. Ele roda 1 semente e 1–2 épocas (a

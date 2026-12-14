@@ -16,9 +16,19 @@ entrega_semana2/
 entrega_semana3/
 CLAUDE.md
 
-# Gerado por scripts/montar_artigo.py (o modelo artigo/modelo_ieee_a4.docx é versionado)
-artigo/montagem_teste.docx
-
-# Gerados para conferência/reescrita (refazer com os scripts)
-artigo/fig2_candidatos.png
-artigo/rascunho/*.docx
+# Material de trabalho do artigo e da apresentação (fica só local; versiona-se só a entrega final)
+artigo/*
+!artigo/artigo_final.pdf
+apresentacao/*
+!apresentacao/apresentacao_final.pptx
+scripts/figura1.py
+scripts/figura2.py
+scripts/montar_artigo.py
+scripts/rascunho_docx.py
+scripts/slides.py
+scripts/tabelas_artigo.py
+tests/test_figura2.py
+tests/test_montar_artigo.py
+tests/test_rascunho_docx.py
+tests/test_slides.py
+tests/test_tabelas_artigo.py
